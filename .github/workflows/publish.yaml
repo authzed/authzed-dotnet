@@ -1,10 +1,13 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
 ---
-# yamllint disable rule:line-length
 name: "Publish to Nuget"
-on:  # yamllint disable-line rule:truthy
+on:
   release:
     types:
       - "published"
+permissions:
+  id-token: "write"
+  contents: "read"
 jobs:
   publish:
     name: "Publish to Nuget"

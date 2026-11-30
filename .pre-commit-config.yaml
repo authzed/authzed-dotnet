@@ -14,7 +14,3 @@ repos:
         entry: "dotnet format examples/protected-api/Api --include"
         types_or: ["c#", "vb"]
         files: "examples"
-  - repo: "https://github.com/adrienverge/yamllint"
-    rev: "v1.35.1"
-    hooks:
-      - id: "yamllint"

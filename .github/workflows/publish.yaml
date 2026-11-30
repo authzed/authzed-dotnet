@@ -14,6 +14,13 @@ jobs:
       - uses: "actions/setup-dotnet@v6"
         with:
           dotnet-version: '8.x'
+      # Get a short-lived NuGet API key
+      - name: "NuGet login (OIDC → temp API key)"
+        uses: "NuGet/login@v1"
+        # step ID; lets you identify the step's outputs by name
+        id: "login"
+        with:
+          user: "${{ secrets.NUGET_USERNAME }}"
       # Store the version, stripping any v-prefix
       # This lets us use v-prefixed releases
       - name: Write release version
@@ -26,4 +33,4 @@ jobs:
         run: "dotnet pack -c Release -o dist -p:PackageVersion=${VERSION} -p:IncludeSymbols=true -p:SymbolPackageFormat=snupkg -p:ContinuousIntegrationBuild=true"
       - name: "Publish to Nuget"
         working-directory: "src/Authzed.Net/dist"
-        run: 'dotnet nuget push *.nupkg -s https://api.nuget.org/v3/index.json -k "${{ secrets.NUGET_API_KEY }}" --skip-duplicate'
+        run: 'dotnet nuget push *.nupkg -s https://api.nuget.org/v3/index.json -k "${{ steps.login.outputs.NUGET_API_KEY }}" --skip-duplicate'

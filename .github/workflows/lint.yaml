@@ -26,7 +26,7 @@ jobs:
       - uses: "actions/setup-dotnet@v6"
         with:
           dotnet-version: '8.x'
-      - uses: "j178/prek-action@v2.0.6"
+      - uses: "j178/prek-action@v3.1.2"
 
   conventional-commits:
     name: "Lint Commit Messages"
